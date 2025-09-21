@@ -1,0 +1,5 @@
+Rank,Resume Name,Score,Verdict,Matched Skills,Missing Skills,Semantic Score
+1,Data Scientist Resume 1,46,Low Suitability,"Python, SQL, Machine Learning, TensorFlow, Data Science, Visualization","AWS, PyTorch, Communication",0.3
+2,Data Scientist Resume 3,39,Not Suitable,"Python, Machine Learning, AWS, TensorFlow, PyTorch","SQL, Communication, Data Science, Visualization",0.2413793103448276
+3,Data Scientist Resume 4,33,Not Suitable,"Python, SQL, Machine Learning, Visualization","AWS, TensorFlow, PyTorch, Communication, Data Science",0.24489795918367346
+4,Data Scientist Resume 2,24,Not Suitable,"Python, SQL, Visualization","Machine Learning, AWS, TensorFlow, PyTorch, Communication, Data Science",0.1568627450980392

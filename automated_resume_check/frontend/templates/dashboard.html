@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Team Dashboard - Resume Checker</title>
+
+  <!-- Bootstrap + FontAwesome + DataTables -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .stats-card {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .stats-card h3 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 0;
+    }
+    .stats-card p {
+      margin: 0;
+      opacity: 0.9;
+    }
+    .filter-section {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .table-container {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .badge-high { background-color: #28a745; }
+    .badge-medium { background-color: #ffc107; color: #000; }
+    .badge-low { background-color: #fd7e14; }
+    .badge-not-suitable { background-color: #dc3545; }
+    .score-display { font-size: 1.2rem; font-weight: bold; }
+    .action-buttons { display: flex; gap: 0.5rem; }
+    .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.875rem; }
+    .upload-area {
+      border: 2px dashed #dee2e6;
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .upload-area:hover {
+      border-color: #667eea;
+      background-color: #f8f9ff;
+    }
+    .upload-area.dragover {
+      border-color: #667eea;
+      background-color: #f0f4ff;
+    }
+  </style>
+</head>
+
+<body class="gradient-bg">
+<div class="container-fluid py-4">
+
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body text-center">
+          <h1 class="display-4 mb-3">
+            <i class="fas fa-tachometer-alt text-primary"></i> Placement Team Dashboard
+          </h1>
+          <p class="lead text-muted">Manage job postings and review candidate applications</p>
+          <div class="mt-3">
+            <a href="/" class="btn btn-outline-primary me-2">
+              <i class="fas fa-home me-2"></i>Home
+            </a>
+            <a href="/analytics" class="btn btn-outline-success">
+              <i class="fas fa-chart-line me-2"></i>Analytics
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3"><div class="stats-card"><h3 id="totalApplications">0</h3><p>Total Applications</p></div></div>
+    <div class="col-md-3"><div class="stats-card"><h3 id="highSuitability">0</h3><p>High Suitability</p></div></div>
+    <div class="col-md-3"><div class="stats-card"><h3 id="mediumSuitability">0</h3><p>Medium Suitability</p></div></div>
+    <div class="col-md-3"><div class="stats-card"><h3 id="lowSuitability">0</h3><p>Low Suitability</p></div></div>
+  </div>
+
+  <!-- Job Posting Upload -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h4><i class="fas fa-plus-circle me-2"></i>Upload New Job Description</h4>
+        </div>
+        <div class="card-body">
+          <form id="jobPostingForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="jobTitle" class="form-label">Job Title</label>
+                <input type="text" class="form-control" id="jobTitle" name="job_title" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="company" class="form-label">Company</label>
+                <input type="text" class="form-control" id="company" name="company" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="jobDescription" class="form-label">Job Description</label>
+              <textarea class="form-control" id="jobDescription" name="job_description" rows="6" required></textarea>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" class="form-control" id="location" name="location">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="experienceRequired" class="form-label">Experience Required</label>
+                <input type="text" class="form-control" id="experienceRequired" name="experience_required" placeholder="e.g., 2-3 years">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-upload me-2"></i>Post Job
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="filter-section">
+        <h5><i class="fas fa-filter me-2"></i>Filters</h5>
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <label for="verdictFilter" class="form-label">Suitability</label>
+            <select class="form-select" id="verdictFilter">
+              <option value="">All</option>
+              <option value="High Suitability">High Suitability</option>
+              <option value="Medium Suitability">Medium Suitability</option>
+              <option value="Low Suitability">Low Suitability</option>
+              <option value="Not Suitable">Not Suitable</option>
+            </select>
+          </div>
+          <div class="col-md-3 mb-3">
+            <label for="scoreFilter" class="form-label">Min Score</label>
+            <input type="number" class="form-control" id="scoreFilter" min="0" max="100" placeholder="0">
+          </div>
+          <div class="col-md-3 mb-3">
+            <label for="dateFilter" class="form-label">Date Range</label>
+            <input type="date" class="form-control" id="dateFilter">
+          </div>
+          <div class="col-md-3 mb-3">
+            <label for="searchFilter" class="form-label">Search</label>
+            <input type="text" class="form-control" id="searchFilter" placeholder="Search candidates...">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applications Table -->
+  <div class="row">
+    <div class="col-12">
+      <div class="table-container">
+        <h5><i class="fas fa-table me-2"></i>Candidate Applications</h5>
+        <div class="table-responsive">
+          <table id="applicationsTable" class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Candidate</th>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Score</th>
+                <th>Verdict</th>
+                <th>Skills Match</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody><!-- Filled dynamically --></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- View Details Modal -->
+<div class="modal fade" id="detailsModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Application Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalBody"><!-- Dynamic --></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Download Resume</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<script>
+let applicationsData = [];
+
+// Initialize page
+$(document).ready(function() {
+  loadApplications();
+  loadStats();
+});
+
+// Load applications
+async function loadApplications() {
+  try {
+    const response = await fetch('/api/applications');
+    const data = await response.json();
+    applicationsData = Array.isArray(data) ? data : data.value || [];
+    populateTable(applicationsData);
+  } catch (error) {
+    console.error('Error loading applications:', error);
+  }
+}
+
+// Load statistics
+async function loadStats() {
+  try {
+    const response = await fetch('/api/stats');
+    const stats = await response.json();
+    document.getElementById('totalApplications').textContent = stats.total_applications;
+    document.getElementById('highSuitability').textContent = stats.high_suitability;
+    document.getElementById('mediumSuitability').textContent = stats.medium_suitability;
+    document.getElementById('lowSuitability').textContent = stats.low_suitability;
+  } catch (error) {
+    console.error('Error loading stats:', error);
+  }
+}
+
+// Populate table
+function populateTable(data) {
+  $('#applicationsTable tbody').empty();
+  data.forEach(app => {
+    const verdictClass = getVerdictClass(app.verdict);
+    const skillsMatch = `${app.matched_count}/${app.total_required_skills}`;
+    const date = new Date(app.created_at).toLocaleDateString();
+    const row = `
+      <tr>
+        <td class="text-center">${app.id}</td>
+        <td>${app.candidate_name || 'Unknown'}</td>
+        <td>${app.job_title || 'Unknown'}</td>
+        <td>${app.company || 'Unknown'}</td>
+        <td class="text-center"><span class="score-display">${app.relevance_score}</span></td>
+        <td class="text-center"><span class="badge ${verdictClass}">${app.verdict}</span></td>
+        <td class="text-center">${skillsMatch}</td>
+        <td class="text-center">${date}</td>
+        <td>
+          <div class="action-buttons">
+            <button class="btn btn-sm btn-outline-primary" onclick="viewDetails(${app.id})"><i class="fas fa-eye"></i></button>
+            <button class="btn btn-sm btn-outline-success" onclick="shortlist(${app.id})"><i class="fas fa-check"></i></button>
+            <button class="btn btn-sm btn-outline-danger" onclick="reject(${app.id})"><i class="fas fa-times"></i></button>
+          </div>
+        </td>
+      </tr>`;
+    $('#applicationsTable tbody').append(row);
+  });
+}
+
+// Verdict CSS class
+function getVerdictClass(verdict) {
+  switch(verdict) {
+    case 'High Suitability': return 'badge-high';
+    case 'Medium Suitability': return 'badge-medium';
+    case 'Low Suitability': return 'badge-low';
+    case 'Not Suitable': return 'badge-not-suitable';
+    default: return 'badge-secondary';
+  }
+}
+
+// View details
+function viewDetails(appId) {
+  const app = applicationsData.find(a => a.id === appId);
+  if (!app) return;
+  const modalBody = document.getElementById('modalBody');
+  modalBody.innerHTML = `
+    <div class="row">
+      <div class="col-md-6">
+        <h6>Candidate Information</h6>
+        <p><strong>Name:</strong> ${app.candidate_name || 'Unknown'}</p>
+        <p><strong>Email:</strong> ${app.email || 'Not provided'}</p>
+        <p><strong>Phone:</strong> ${app.phone || 'Not provided'}</p>
+      </div>
+      <div class="col-md-6">
+        <h6>Job Information</h6>
+        <p><strong>Position:</strong> ${app.job_title || 'Unknown'}</p>
+        <p><strong>Company:</strong> ${app.company || 'Unknown'}</p>
+        <p><strong>Location:</strong> ${app.location || 'Not specified'}</p>
+      </div>
+    </div>
+    <hr>
+    <div class="row">
+      <div class="col-md-6">
+        <h6>Analysis Results</h6>
+        <p><strong>Relevance Score:</strong> ${app.relevance_score}/100</p>
+        <p><strong>Verdict:</strong> <span class="badge ${getVerdictClass(app.verdict)}">${app.verdict}</span></p>
+        <p><strong>Skills Match:</strong> ${app.matched_count}/${app.total_required_skills}</p>
+        <p><strong>Semantic Score:</strong> ${app.semantic_score}</p>
+      </div>
+      <div class="col-md-6">
+        <h6>Skills Analysis</h6>
+        <p><strong>Matched Skills:</strong> ${app.matched_skills.join(', ')}</p>
+        <p><strong>Missing Skills:</strong> ${app.missing_skills.join(', ')}</p>
+      </div>
+    </div>
+    <hr>
+    <div class="row">
+      <div class="col-12">
+        <h6>Feedback</h6>
+        <div class="alert alert-info">${app.feedback.replace(/\n/g, '<br>')}</div>
+      </div>
+    </div>`;
+  $('#detailsModal').modal('show');
+}
+
+// Shortlist candidate
+function shortlist(appId) {
+  if (confirm('Are you sure you want to shortlist this candidate?')) {
+    console.log('Shortlisting candidate:', appId);
+    alert('Candidate shortlisted successfully!');
+  }
+}
+
+// Reject candidate
+function reject(appId) {
+  if (confirm('Are you sure you want to reject this candidate?')) {
+    console.log('Rejecting candidate:', appId);
+    alert('Candidate rejected.');
+  }
+}
+
+// Job posting submission
+document.getElementById('jobPostingForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  try {
+    const response = await fetch('/api/job-posting', { method: 'POST', body: formData });
+    if (response.ok) {
+      alert('Job posted successfully!');
+      e.target.reset();
+    } else {
+      alert('Error posting job. Please try again.');
+    }
+  } catch (error) {
+    console.error('Error posting job:', error);
+    alert('Error posting job. Please try again.');
+  }
+});
+
+// Filters
+document.getElementById('verdictFilter').addEventListener('change', applyFilters);
+document.getElementById('scoreFilter').addEventListener('input', applyFilters);
+document.getElementById('searchFilter').addEventListener('input', applyFilters);
+
+function applyFilters() {
+  const verdictFilter = document.getElementById('verdictFilter').value;
+  const scoreFilter = parseInt(document.getElementById('scoreFilter').value) || 0;
+  const searchFilter = document.getElementById('searchFilter').value.toLowerCase();
+  let filteredData = applicationsData.filter(app => {
+    const matchesVerdict = !verdictFilter || app.verdict === verdictFilter;
+    const matchesScore = app.relevance_score >= scoreFilter;
+    const matchesSearch =
+      !searchFilter ||
+      (app.candidate_name && app.candidate_name.toLowerCase().includes(searchFilter)) ||
+      (app.job_title && app.job_title.toLowerCase().includes(searchFilter)) ||
+      (app.company && app.company.toLowerCase().includes(searchFilter));
+    return matchesVerdict && matchesScore && matchesSearch;
+  });
+  populateTable(filteredData);
+}
+</script>
+
+</body>
+</html>

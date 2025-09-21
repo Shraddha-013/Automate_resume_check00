@@ -1,0 +1,140 @@
+{
+  "timestamp": "20250921_095438",
+  "job_description_skills": [
+    "Python",
+    "SQL",
+    "Machine Learning",
+    "AWS",
+    "TensorFlow",
+    "PyTorch",
+    "Communication",
+    "Data Science",
+    "Visualization"
+  ],
+  "results": [
+    {
+      "resume_id": "resume_1",
+      "resume_name": "Data Scientist Resume 1",
+      "score": 46,
+      "verdict": "Low Suitability",
+      "matched_skills": [
+        "Python",
+        "SQL",
+        "Machine Learning",
+        "TensorFlow",
+        "Data Science",
+        "Visualization"
+      ],
+      "missing_skills": [
+        "AWS",
+        "PyTorch",
+        "Communication"
+      ],
+      "semantic_score": 0.3,
+      "breakdown": {
+        "skill_score": 26.7,
+        "semantic_score": 9.0,
+        "experience_score": 0.0,
+        "completeness_bonus": 10,
+        "match_rate": 66.7,
+        "verdict_color": "danger",
+        "missing_skills_count": 3,
+        "matched_skills_count": 6,
+        "total_required_skills": 9
+      }
+    },
+    {
+      "resume_id": "resume_3",
+      "resume_name": "Data Scientist Resume 3",
+      "score": 39,
+      "verdict": "Not Suitable",
+      "matched_skills": [
+        "Python",
+        "Machine Learning",
+        "AWS",
+        "TensorFlow",
+        "PyTorch"
+      ],
+      "missing_skills": [
+        "SQL",
+        "Communication",
+        "Data Science",
+        "Visualization"
+      ],
+      "semantic_score": 0.2413793103448276,
+      "breakdown": {
+        "skill_score": 22.2,
+        "semantic_score": 7.2,
+        "experience_score": 0.0,
+        "completeness_bonus": 10,
+        "match_rate": 55.6,
+        "verdict_color": "secondary",
+        "missing_skills_count": 4,
+        "matched_skills_count": 5,
+        "total_required_skills": 9
+      }
+    },
+    {
+      "resume_id": "resume_4",
+      "resume_name": "Data Scientist Resume 4",
+      "score": 33,
+      "verdict": "Not Suitable",
+      "matched_skills": [
+        "Python",
+        "SQL",
+        "Machine Learning",
+        "Visualization"
+      ],
+      "missing_skills": [
+        "AWS",
+        "TensorFlow",
+        "PyTorch",
+        "Communication",
+        "Data Science"
+      ],
+      "semantic_score": 0.24489795918367346,
+      "breakdown": {
+        "skill_score": 17.8,
+        "semantic_score": 7.3,
+        "experience_score": 0.0,
+        "completeness_bonus": 8,
+        "match_rate": 44.4,
+        "verdict_color": "secondary",
+        "missing_skills_count": 5,
+        "matched_skills_count": 4,
+        "total_required_skills": 9
+      }
+    },
+    {
+      "resume_id": "resume_2",
+      "resume_name": "Data Scientist Resume 2",
+      "score": 24,
+      "verdict": "Not Suitable",
+      "matched_skills": [
+        "Python",
+        "SQL",
+        "Visualization"
+      ],
+      "missing_skills": [
+        "Machine Learning",
+        "AWS",
+        "TensorFlow",
+        "PyTorch",
+        "Communication",
+        "Data Science"
+      ],
+      "semantic_score": 0.1568627450980392,
+      "breakdown": {
+        "skill_score": 13.3,
+        "semantic_score": 4.7,
+        "experience_score": 0.0,
+        "completeness_bonus": 6,
+        "match_rate": 33.3,
+        "verdict_color": "secondary",
+        "missing_skills_count": 6,
+        "matched_skills_count": 3,
+        "total_required_skills": 9
+      }
+    }
+  ]
+}
